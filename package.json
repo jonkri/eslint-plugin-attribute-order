@@ -1,0 +1,74 @@
+{
+  "author": "Jon Kristensen <jon@nejla.com>",
+  "description": "Sort attributes and class lists in HTML, JSX, TSX and Vue.js",
+  "devDependencies": {
+    "@html-eslint/eslint-plugin": "^0.70.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-comment-length": "^2.3.1",
+    "eslint-plugin-perfectionist": "^5.14.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "eslint-vitest-rule-tester": "^3.2.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.12",
+    "vue-eslint-parser": "^10.5.1"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
+  },
+  "exports": "./dist/index.js",
+  "files": [
+    "dist/**/*.js",
+    "dist/index.d.ts"
+  ],
+  "keywords": [
+    "attribute-order",
+    "autofix",
+    "class-order",
+    "eslint",
+    "eslint-plugin",
+    "eslintplugin",
+    "html",
+    "jsx",
+    "react",
+    "tsx",
+    "typescript",
+    "vue"
+  ],
+  "license": "MIT",
+  "name": "eslint-plugin-attribute-order",
+  "packageManager": "npm@11.12.1",
+  "peerDependencies": {
+    "eslint": "^9.12.0 || ^10.0.0"
+  },
+  "prettier": {
+    "proseWrap": "always",
+    "trailingComma": "none",
+    "vueIndentScriptAndStyle": true
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jonkri/eslint-plugin-attribute-order.git"
+  },
+  "scripts": {
+    "build": "node --eval \"fs.rmSync('dist', { force: true, recursive: true })\" && tsc --project tsconfig.build.json",
+    "check": "npm run format:check && npm run typecheck && npm run lint",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run verify",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:package": "npm run build && node --test tests/packedPackage.test.mjs",
+    "typecheck": "tsc",
+    "verify": "npm run check && npm run test:coverage && npm run test:package"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

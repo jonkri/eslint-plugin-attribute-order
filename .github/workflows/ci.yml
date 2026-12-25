@@ -1,0 +1,48 @@
+jobs:
+  compatibility:
+    env:
+      ESLINT_VERSION: ${{ matrix.eslint }}
+      # An install fails when a package does not support this Node.js version.
+      NPM_CONFIG_ENGINE_STRICT: "true"
+    name: Node.js ${{ matrix.node }} / ESLint ${{ matrix.eslint }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      # ESLint from the lockfile has dependencies that need a newer Node.js than
+      # the oldest versions tested here, so this install skips the check.
+      - run: npm ci --engine-strict=false
+      # This step builds the package, and the source only compiles against the
+      # types of ESLint from the lockfile. It runs before the next step replaces
+      # that ESLint. The test installs the matrix ESLint in a separate project.
+      - run: npm run test:package
+      - run: npm install --no-save "eslint@$ESLINT_VERSION"
+      - run: npm test
+    strategy:
+      fail-fast: false
+      matrix:
+        eslint: ["9.12.0", "10.0.0"]
+        node: ["20.19.0", "22.13.0", "24.0.0"]
+
+  verify:
+    name: Full verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.x"
+      - run: npm ci
+      - run: npm run verify
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
